@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>הזמנה לפיצוחים X</title>
+<meta property="og:title" content="הזמנה לפיצוחים X">
+<meta property="og:description" content="לוחצים ופותחים באפליקציה">
+<meta property="og:image" content="https://neat-israel.github.io/icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- The link in a group invite (join.html?join=<code>) and in a shared puzzle (join.html?c=<code>).
+     Chat apps only make web addresses clickable, so this page passes the code on to the app. -->
+<style>
+  :root { --paper: #F1E7D4; --card: #f8f1e4; --ink: #2f2a24; --muted: #6b6257; --accent: #9a4a3c; --line: #d9cbb2; }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #1f1c18; --card: #29251f; --ink: #ece3d3; --muted: #b3a894; --accent: #e09a86; --line: #4a4237; }
+  }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.65 system-ui, "Segoe UI", Arial, sans-serif; text-align: center; }
+  main { max-width: 480px; margin: 0 auto; padding: 32px 16px 64px; }
+  header img { width: 96px; height: 96px; border-radius: 22px; }
+  h1 { font-size: 1.7rem; margin: 8px 0 16px; }
+  .card { background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 18px; margin: 14px 0; }
+  .card p { margin: 0 0 12px; }
+  .card p:last-child { margin-bottom: 0; }
+  .button { display: inline-block; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 600; padding: 12px 24px; border-radius: 10px; }
+  .code { display: block; direction: ltr; font: 700 1.6rem/1.4 ui-monospace, Consolas, monospace; letter-spacing: .08em; user-select: all; }
+  .muted { color: var(--muted); font-size: .92rem; }
+  a { color: var(--accent); }
+  [hidden] { display: none; }
+  [lang=en] { direction: ltr; unicode-bidi: isolate; }
+  span.muted[lang=en], .muted span[lang=en] { display: block; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <img src="icon-192.png" alt="">
+  <h1 id="title">פיצוחים X</h1>
+</header>
+
+<div class="card" id="invite" hidden>
+  <p><a class="button" id="open">לפתוח באפליקציה · Open in the app</a></p>
+  <div id="codebox" hidden>
+    <p class="muted">לא נפתח? באפליקציה, במסך הקבוצות, מקלידים את הקוד:<br><span lang="en">Didn't open? Type this code on the Groups screen:</span></p>
+    <p><span class="code" id="code"></span></p>
+  </div>
+</div>
+
+<div class="card" id="broken" hidden>
+  <p>הקישור לא שלם. בקשו שישלחו אותו שוב.</p>
+  <p lang="en">This link is incomplete. Ask for it to be sent again.</p>
+</div>
+
+<div class="card">
+  <p>עוד אין לכם את האפליקציה? מתקינים, וחוזרים ללחוץ על הקישור.<br><span class="muted" lang="en">No app yet? Install it, then tap the link again.</span></p>
+  <p><a href="app">להורדת <bdi>פיצוחים X</bdi> · <bdi>Get the app</bdi></a></p>
+</div>
+
+<p class="muted" style="margin-top:32px"><a href="support.html">תמיכה · Support</a> · <a href="privacy.html">פרטיות · Privacy</a><br>NEAT Israel</p>
+</main>
+<script>
+  var query = new URLSearchParams(location.search);
+  function read(key, pattern) {
+    var value = (query.get(key) || '').toLowerCase();
+    return pattern.test(value) ? value : '';
+  }
+  var group = read('join', /^[0-9a-f]{6,20}$/);
+  var puzzle = read('c', /^[0-9a-f]{10}$/);
+  if (group || puzzle) {
+    // The app's own address (config.nativeScheme in src/platform/config.ts).
+    document.getElementById('open').href = 'com.neatisrael.puzzles://' + (group ? 'join/' + group : 'c/' + puzzle);
+    document.getElementById('title').textContent = group ? 'הזמנה לקבוצה · Group invite' : 'חידה בשבילכם · A puzzle for you';
+    document.getElementById('invite').hidden = false;
+    if (group) {
+      document.getElementById('code').textContent = group.length > 5 ? group.slice(0, 5) + ' ' + group.slice(5) : group;
+      document.getElementById('codebox').hidden = false;
+    }
+  } else {
+    document.getElementById('broken').hidden = false;
+  }
+</script>
+</body>
+</html>
