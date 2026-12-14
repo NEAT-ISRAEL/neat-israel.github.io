@@ -10,7 +10,8 @@
 <meta property="og:image" content="https://neat-israel.github.io/icon-192.png">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<!-- The link in a group invite (join.html?join=<code>) and in a shared puzzle (join.html?c=<code>).
+<!-- The link in a group invite (join.html?join=<code>), a shared puzzle (join.html?c=<code>) and a
+     direct challenge (join.html?x=<code>).
      Chat apps only make web addresses clickable, so this page passes the code on to the app. -->
 <style>
   :root { --paper: #F1E7D4; --card: #f8f1e4; --ink: #2f2a24; --muted: #6b6257; --accent: #9a4a3c; --line: #d9cbb2; }
@@ -68,10 +69,11 @@
   }
   var group = read('join', /^[0-9a-f]{6,20}$/);
   var puzzle = read('c', /^[0-9a-f]{10}$/);
-  if (group || puzzle) {
+  var challenge = read('x', /^[0-9a-f]{10}$/);
+  if (group || puzzle || challenge) {
     // The app's own address (config.nativeScheme in src/platform/config.ts).
-    document.getElementById('open').href = 'com.neatisrael.puzzles://' + (group ? 'join/' + group : 'c/' + puzzle);
-    document.getElementById('title').textContent = group ? 'הזמנה לקבוצה · Group invite' : 'חידה בשבילכם · A puzzle for you';
+    document.getElementById('open').href = 'com.neatisrael.puzzles://' + (group ? 'join/' + group : challenge ? 'x/' + challenge : 'c/' + puzzle);
+    document.getElementById('title').textContent = group ? 'הזמנה לקבוצה · Group invite' : challenge ? 'אתגר בשבילכם · A challenge for you' : 'חידה בשבילכם · A puzzle for you';
     document.getElementById('invite').hidden = false;
     if (group) {
       document.getElementById('code').textContent = group.length > 5 ? group.slice(0, 5) + ' ' + group.slice(5) : group;
