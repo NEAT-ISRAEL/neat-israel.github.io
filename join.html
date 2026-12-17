@@ -12,7 +12,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <!-- The link in a group invite (join.html?join=<code>), a shared puzzle (join.html?c=<code>) and a
      direct challenge (join.html?x=<code>).
-     Chat apps only make web addresses clickable, so this page passes the code on to the app. -->
+     Chat apps only make web addresses clickable, so this page passes the code on to the app. A
+     challenge or a shared puzzle can also be played in the browser, with no install (play/). -->
 <style>
   :root { --paper: #F1E7D4; --card: #f8f1e4; --ink: #2f2a24; --muted: #6b6257; --accent: #9a4a3c; --line: #d9cbb2; }
   @media (prefers-color-scheme: dark) {
@@ -43,6 +44,7 @@
 
 <div class="card" id="invite" hidden>
   <p><a class="button" id="open">לפתוח באפליקציה · Open in the app</a></p>
+  <p id="webbox" hidden><a id="web" href="play/">אין אפליקציה? לשחק בדפדפן · <bdi lang="en">No app? Play in the browser</bdi></a></p>
   <div id="codebox" hidden>
     <p class="muted">לא נפתח? באפליקציה, במסך הקבוצות, מקלידים את הקוד:<br><span lang="en">Didn't open? Type this code on the Groups screen:</span></p>
     <p><span class="code" id="code"></span></p>
@@ -75,6 +77,10 @@
     document.getElementById('open').href = 'com.neatisrael.puzzles://' + (group ? 'join/' + group : challenge ? 'x/' + challenge : 'c/' + puzzle);
     document.getElementById('title').textContent = group ? 'הזמנה לקבוצה · Group invite' : challenge ? 'אתגר בשבילכם · A challenge for you' : 'חידה בשבילכם · A puzzle for you';
     document.getElementById('invite').hidden = false;
+    if (challenge || puzzle) {
+      document.getElementById('web').href = 'play/?' + (challenge ? 'x=' + challenge : 'c=' + puzzle);
+      document.getElementById('webbox').hidden = false;
+    }
     if (group) {
       document.getElementById('code').textContent = group.length > 5 ? group.slice(0, 5) + ' ' + group.slice(5) : group;
       document.getElementById('codebox').hidden = false;
