@@ -13,7 +13,7 @@
 <script>
   // The link on every share postcard (VITE_STORE_URL) points here, so it never has to change.
   // Once the app is in a store, put its address below: phones then go straight to their store.
-  var PLAY_URL = '';       // e.g. https://play.google.com/store/apps/details?id=com.neatisrael.puzzles
+  var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.neatisrael.puzzles';
   var APP_STORE_URL = 'https://apps.apple.com/app/id6840945222';
   var ua = navigator.userAgent;
   var target = /Android/i.test(ua) ? PLAY_URL
@@ -55,15 +55,9 @@
 </div>
 
 <div class="card">
-  <h2>לאנדרואיד: גרסת ניסיון</h2>
-  <p>בקרוב ב־Google Play. בינתיים אפשר להתקין את הגרסה האחרונה: מורידים את הקובץ, פותחים אותו ומאשרים התקנה מהדפדפן. כשהאפליקציה תעלה ל־Google Play, יש להסיר את גרסת הניסיון ולהתקין מהחנות.</p>
-  <a class="button" href="https://github.com/NEAT-ISRAEL/neat-israel.github.io/releases/download/android-test/pitzuchim.apk">להורדת גרסת הניסיון</a>
-</div>
-
-<div class="card">
-  <h2>רוצים להצטרף לבודקים?</h2>
-  <p>בודקים מקבלים את הגרסאות החדשות לפני כולם, ישירות מ־Google Play. השאירו לנו מייל ונצרף אתכם.</p>
-  <a class="button" data-testers href="mailto:neat.israel@gmail.com?subject=%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%94%D7%99%D7%95%D7%AA%20%D7%91%D7%95%D7%93%D7%A7%20%D7%A9%D7%9C%20%D7%A4%D7%99%D7%A6%D7%95%D7%97%D7%99%D7%9D">להצטרפות לבודקים</a>
+  <h2>לאנדרואיד: ב־Google Play</h2>
+  <p>פיצוחים זמינה עכשיו ב־Google Play. מי שהתקין את גרסת הניסיון: יש להסיר אותה ולהתקין מהחנות.</p>
+  <a class="button" href="https://play.google.com/store/apps/details?id=com.neatisrael.puzzles">להורדה מ־Google Play</a>
 </div>
 
 <section lang="en">
@@ -75,24 +69,13 @@
     <a class="button" href="https://apps.apple.com/app/id6840945222">Download on the App Store</a>
   </div>
   <div class="card">
-    <h2>Android: test version</h2>
-    <p>Coming soon to Google Play. Meanwhile you can install the latest version: download the file, open it and allow installing from your browser. When the app reaches Google Play, remove the test version and install from the store.</p>
-    <a class="button" href="https://github.com/NEAT-ISRAEL/neat-israel.github.io/releases/download/android-test/pitzuchim.apk">Download the test version</a>
-  </div>
-  <div class="card">
-    <h2>Want to be a tester?</h2>
-    <p>Testers get new versions before everyone else, straight from Google Play. Send us your email and we'll add you.</p>
-    <a class="button" data-testers href="mailto:neat.israel@gmail.com?subject=I%27d%20like%20to%20test%20Pitzuchim">Join the testers</a>
+    <h2>Android: on Google Play</h2>
+    <p>Pitzuchim is out now on Google Play. If you installed the test version, remove it and install from the store.</p>
+    <a class="button" href="https://play.google.com/store/apps/details?id=com.neatisrael.puzzles">Get it on Google Play</a>
   </div>
 </section>
 
 <p class="muted" style="text-align:center;margin-top:40px"><a href="support.html">תמיכה · Support</a> · <a href="privacy.html">פרטיות · Privacy</a><br>NEAT Israel</p>
 </main>
-<script>
-  // Testers sign-up: a Google Group (Play closed testing can use it directly). Until it exists,
-  // the button opens an email to us instead.
-  var TESTERS_URL = '';  // e.g. https://groups.google.com/g/pitzuchim-testers
-  if (TESTERS_URL) document.querySelectorAll('[data-testers]').forEach(function (a) { a.href = TESTERS_URL; });
-</script>
 </body>
 </html>
