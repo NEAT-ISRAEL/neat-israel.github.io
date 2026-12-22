@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>תיאוריה X</title>
+<meta property="og:title" content="תיאוריה X: לומדים לתיאוריה בכיף">
+<meta property="og:description" content="הורידו את האפליקציה עם הקוד מהמורה וקבלו קרדיטים מתנה">
+<meta property="og:image" content="https://neat-israel.github.io/theory-icon-192.png">
+<link rel="icon" href="../theory-icon-192.png">
+<link rel="apple-touch-icon" href="../theory-icon-192.png">
+<!-- A driving instructor's page for Theory X: m/?c=<code>. Shows the instructor's name, their code and
+     both store buttons. Android: the Google Play button carries the code in Play's `referrer`, and the
+     app reads it after the install (nothing to type). iPhone: Apple passes nothing on, so the App Store
+     button copies the code first and the app offers to paste it.
+     The name comes from public.instructor_page() in the Theory X Supabase project, which also counts
+     the visit (per day and phone type only). The key below is Supabase's publishable key: public by design.
+     Server side: Driving-Theory-project-X/supabase/migrations/20261223090000_instructors.sql. -->
+<style>
+  :root { --bg: #f2f6fd; --card: #fff; --ink: #1b2333; --muted: #5b6475; --accent: #1857c9; --line: #d6deeb; --good: #18794e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #11161f; --card: #1a2130; --ink: #e8edf6; --muted: #a3adbf; --accent: #6f9bff; --line: #2c3648; --good: #4cc38a; }
+  }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 system-ui, "Segoe UI", Arial, sans-serif; text-align: center; }
+  main { max-width: 460px; margin: 0 auto; padding: 28px 16px 56px; }
+  header img { width: 96px; height: 96px; border-radius: 22px; }
+  h1 { font-size: 1.7rem; margin: 8px 0 4px; }
+  .lead { margin: 0 0 18px; color: var(--muted); }
+  .lead b { color: var(--ink); }
+  .card { background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 18px; margin: 14px 0; }
+  .card p { margin: 0 0 10px; }
+  .card p:last-child { margin-bottom: 0; }
+  .code { display: block; direction: ltr; font: 800 2rem/1.3 ui-monospace, Consolas, monospace; letter-spacing: .1em; user-select: all; margin: 4px 0 10px; }
+  button, .store { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 54px; box-sizing: border-box; margin-top: 12px; padding: 0 16px; border: 0; border-radius: 14px; font: 700 1.05rem system-ui, Arial, sans-serif; text-decoration: none; cursor: pointer; }
+  .store { background: var(--accent); color: #fff; }
+  .store.other { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+  .copy { background: transparent; color: var(--accent); border: 2px solid var(--line); min-height: 44px; margin-top: 0; }
+  .muted { color: var(--muted); font-size: .92rem; }
+  .done { color: var(--good); font-weight: 700; min-height: 1.6em; margin: 8px 0 0; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <img src="../theory-icon-192.png" alt="" width="96" height="96">
+  <h1 data-t="title">תיאוריה X</h1>
+</header>
+<p class="lead" id="lead" data-t="leadGeneric">לומדים לתיאוריה בכיף, עם שאלות מהמאגר הרשמי, סימולציות ומשחקים.</p>
+
+<div class="card" id="codeCard" hidden>
+  <p data-t="yourCode">הקוד שלך</p>
+  <span class="code" id="code"></span>
+  <button type="button" class="copy" id="copy" data-t="copy">העתקת הקוד</button>
+  <p class="muted" id="gift" style="margin-top:12px"></p>
+</div>
+
+<div id="stores">
+  <a class="store" id="android" href="https://play.google.com/store/apps/details?id=com.neatisrael.theoryx" data-t="android">הורדה ב-Google Play</a>
+  <a class="store" id="ios" href="https://apps.apple.com/il/app/id6844188351" data-t="ios">הורדה ב-App Store</a>
+</div>
+<p class="done" id="done" role="status" aria-live="polite"></p>
+<p class="muted" id="how"></p>
+</main>
+<script>
+(function () {
+  var TEXT = {
+    he: {
+      title: 'תיאוריה X',
+      leadGeneric: 'לומדים לתיאוריה בכיף, עם שאלות מהמאגר הרשמי, סימולציות ומשחקים.',
+      lead: 'הגעת לכאן דרך <b></b>. כדאי להוריד עם הקוד, כי הוא שווה מתנה.',
+      notFound: 'הקוד הזה לא נמצא, אבל אפשר להוריד את האפליקציה כרגיל.',
+      yourCode: 'הקוד שלך',
+      copy: 'העתקת הקוד',
+      copied: 'הקוד הועתק',
+      gift: 'בפתיחה הראשונה של האפליקציה מזינים את הקוד ומקבלים {n} קרדיטים מתנה.',
+      android: 'הורדה ב-Google Play',
+      ios: 'הורדה ב-App Store',
+      howAndroid: 'באנדרואיד הקוד עובר לאפליקציה לבד, כשמורידים דרך הכפתור.',
+      howIos: 'באייפון הקוד מועתק כשלוחצים על הכפתור. בפתיחה הראשונה לוחצים "הדבקה".',
+      docTitle: 'תיאוריה X: הקוד מ{name}'
+    },
+    ar: {
+      title: 'تيئوريا X',
+      leadGeneric: 'تعلّم النظرية بمتعة، مع أسئلة من البنك الرسمي وامتحانات تجريبية وألعاب.',
+      lead: 'وصلت إلى هنا عن طريق <b></b>. يُفضّل التنزيل مع الرمز، لأنه يمنحك هدية.',
+      notFound: 'لم يتم العثور على هذا الرمز، لكن يمكن تنزيل التطبيق كالمعتاد.',
+      yourCode: 'رمزك',
+      copy: 'نسخ الرمز',
+      copied: 'تم نسخ الرمز',
+      gift: 'عند فتح التطبيق لأول مرة تُدخل الرمز وتحصل على {n} رصيدًا هدية.',
+      android: 'تنزيل من Google Play',
+      ios: 'تنزيل من App Store',
+      howAndroid: 'في أندرويد ينتقل الرمز إلى التطبيق تلقائيًا عند التنزيل عبر الزر.',
+      howIos: 'في الآيفون يُنسخ الرمز عند الضغط على الزر. عند الفتح الأول اضغط "لصق".',
+      docTitle: 'تيئوريا X: الرمز من {name}'
+    }
+  };
+  var CREDITS = 50; // CREDITS_FOR_INSTRUCTOR in the app (src/lib/monetize.config.ts)
+  var API = 'https://otavmhfablyyymsffjld.supabase.co/rest/v1/rpc/instructor_page';
+  var KEY = 'sb_publishable_3pmewhvQ5wY-auP6z8qTMw_ZqD8tNWT';
+  var PLAY = 'https://play.google.com/store/apps/details?id=com.neatisrael.theoryx';
+  var APPLE = 'https://apps.apple.com/il/app/id6844188351';
+
+  var q = new URLSearchParams(location.search);
+  var lang = q.get('lang') === 'ar' || (!q.get('lang') && /^ar\b/i.test(navigator.language || '')) ? 'ar' : 'he';
+  var T = TEXT[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = T[el.getAttribute('data-t')]; });
+  document.title = T.title;
+
+  var ua = navigator.userAgent || '';
+  var platform = /android/i.test(ua) ? 'android' : /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'ios' : 'other';
+  var $ = function (id) { return document.getElementById(id); };
+  var android = $('android'), ios = $('ios'), done = $('done');
+
+  // The phone's own store first; the other one stays as a second button.
+  if (platform === 'ios') { $('stores').insertBefore(ios, android); android.className = 'store other'; }
+  if (platform === 'android') ios.className = 'store other';
+  if (platform === 'other') ios.className = 'store other';
+
+  var code = (q.get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (!/^[A-Z0-9]{4,10}$/.test(code)) return;
+  var live = true; // false once the server says there is no such code
+  var pretty = code.length === 6 ? code.slice(0, 3) + '-' + code.slice(3) : code;
+
+  $('code').textContent = pretty;
+  $('gift').textContent = T.gift.replace('{n}', CREDITS);
+  $('codeCard').hidden = false;
+  $('how').textContent = platform === 'ios' ? T.howIos : platform === 'android' ? T.howAndroid : '';
+  android.href = PLAY + '&referrer=' + encodeURIComponent('utm_source=instructor&utm_campaign=' + code);
+
+  function copy() {
+    var ok = function () { done.textContent = T.copied; };
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(pretty).then(ok, fallback);
+    fallback();
+    return Promise.resolve();
+    function fallback() {
+      var t = document.createElement('textarea');
+      t.value = pretty;
+      t.setAttribute('readonly', '');
+      t.style.position = 'fixed';
+      t.style.opacity = '0';
+      document.body.appendChild(t);
+      t.select();
+      try { if (document.execCommand('copy')) ok(); } catch (e) { /* the code is on screen to copy by hand */ }
+      document.body.removeChild(t);
+    }
+  }
+  $('copy').addEventListener('click', function () { copy(); });
+  // Copy on the way to a store, so the app can offer to paste it.
+  ios.addEventListener('click', function (e) {
+    if (!live) return;
+    e.preventDefault();
+    var go = function () { location.href = APPLE; };
+    var p = copy();
+    var timer = setTimeout(go, 600);
+    p.then(function () { clearTimeout(timer); go(); }, function () { clearTimeout(timer); go(); });
+  });
+  android.addEventListener('click', function () { if (live) copy(); });
+
+  var ctl = window.AbortController ? new AbortController() : null;
+  setTimeout(function () { if (ctl) ctl.abort(); }, 5000);
+  fetch(API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', apikey: KEY },
+    body: JSON.stringify({ p_code: code, p_platform: platform }),
+    signal: ctl ? ctl.signal : undefined
+  }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); }).then(function (data) {
+    if (data && data.name) {
+      var lead = $('lead');
+      lead.innerHTML = T.lead;
+      lead.querySelector('b').textContent = data.name;
+      document.title = T.docTitle.replace('{name}', data.name);
+    } else {
+      live = false;
+      $('lead').textContent = T.notFound;
+      $('codeCard').hidden = true;
+      $('how').textContent = '';
+      android.href = PLAY;
+    }
+  }, function () { /* offline or not set up yet: the code and buttons still work */ });
+})();
+</script>
+</body>
+</html>
