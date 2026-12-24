@@ -4,77 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I saved you a spot in Stubbricks X</title>
-<meta name="description" content="Come and get stuck with me. These bricks have eyes, opinions, and very sticky feet.">
-<!-- Stays, also after the launch: an invitation is for a friend, not for a search engine. -->
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#39c1ac">
-<link rel="canonical" href="https://neat-israel.github.io/stubbricks-friend">
-<!-- What a chat shows with the link. -->
+<link rel="canonical" href="https://stubbricksx.com/friend">
+<!-- What a chat shows with an invitation from an older version of the game. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Stubbricks X">
 <meta property="og:title" content="I saved you a spot in Stubbricks X">
 <meta property="og:description" content="Come and get stuck with me. These bricks have eyes, opinions, and very sticky feet.">
-<meta property="og:url" content="https://neat-israel.github.io/stubbricks-friend">
-<meta property="og:image" content="https://neat-israel.github.io/stubbricks/friend.jpg">
+<meta property="og:url" content="https://stubbricksx.com/friend">
+<meta property="og:image" content="https://stubbricksx.com/art/friend.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Bricks with eyes sit close together and stare at one free place. It says YOU.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="stubbricks/favicon.png" sizes="64x64" type="image/png">
-<link rel="apple-touch-icon" href="stubbricks/icon.png">
-<link rel="stylesheet" href="stubbricks/style.css">
+<!-- This page has moved. What stands behind the # comes along: a friend's code, or a place on the page. -->
+<script>location.replace('https://stubbricksx.com/friend' + location.hash);</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://stubbricksx.com/friend"></noscript>
+<style>
+body { margin: 4rem 1.5rem; background: #39c1ac; color: #123c44; font: 500 1.0625rem/1.55 ui-rounded, system-ui, sans-serif; text-align: center; }
+a { color: inherit; }
+</style>
 </head>
-<body class="friend">
-<main>
-<div class="crowd"><div><img src="stubbricks/crowd.webp" width="2400" height="1260" alt="Bricks with eyes sit close together and stare at one free place. It says YOU."><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-<div class="board">
-<h1>Here is your spot</h1>
-<p>Your friend saved it in Stubbricks X, a brick puzzle for iPhone. These bricks have eyes, opinions, and very sticky feet.</p>
-<div class="sign" id="sign" role="img" hidden></div>
-<p id="hint">Your friend’s code is in the message that brought you here.</p>
-<div id="here">
-<p><a class="key" id="key" href="stubbricksx://"><span>Open the game</span></a></p>
-<p>No game yet? It comes to the App Store soon. Keep the message: the link in it will still work.</p>
-</div>
-<p id="elsewhere" hidden>The game is for iPhone. Open the message on one, and this page takes you in.</p>
-</div>
-</main>
-<footer class="foot">
-  <nav aria-label="Pages">
-    <a href="stubbricks.html">The game</a>
-    <a href="stubbricks-support.html">Support</a>
-    <a href="stubbricks-privacy.html">Privacy policy</a>
-  </nav>
-  <p>© 2026 NEAT and Nadav Atias. All rights reserved.</p>
-  <p><a href="mailto:neat.israel@gmail.com?subject=Stubbricks%20X">neat.israel@gmail.com</a></p>
-</footer>
-<script>
-// The code of the friend stands behind the # of the link. A browser keeps that part to itself, and so does this page: it
-// shows the code and hands it to the game.
-const $ = (id) => document.getElementById(id);
-const [, code] = /^#([A-Z]{3,6}-[2-9CDFHJKMNPQRTVWXY]{4})$/.exec(location.hash.toUpperCase()) ?? [];
-if (code) {
-  // The lines of code.webp: one for each width, from one stud to five.
-  const lines = ['I', '-', '23456789CEFJLTY', 'ABDGHKOPRSUZ', 'MNQVWX'];
-  let wide = 0;
-  [...code].forEach((sign, n) => {
-    const line = lines.findIndex((all) => all.includes(sign));
-    const letter = document.createElement('i');
-    letter.style = `--n: ${n}; --line: ${line}; --at: ${lines[line].indexOf(sign)}`;
-    $('sign').append(letter);
-    wide += line + 1;
-  });
-  $('sign').style = `--wide: ${wide}; --count: ${code.length}`;
-  $('sign').ariaLabel = [...code].join(' ').replace('-', 'dash');
-  $('sign').hidden = false;
-  $('hint').textContent = 'Your friend’s code goes in with you.';
-  $('key').href = `stubbricksx://friend/${code}`;
-}
-const iPhone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-$('here').hidden = !iPhone;
-$('elsewhere').hidden = iPhone;
-// Another invitation in the same window.
-addEventListener('hashchange', () => location.reload());
-</script>
+<body>
+<p>This page has moved to <a href="https://stubbricksx.com/friend">stubbricksx.com/friend</a>.</p>
 </body>
 </html>
