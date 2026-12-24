@@ -1,6 +1,6 @@
 /*
- * The look of the game for the three pages around it: the pond, a board to write on, and words with eyes.
- * Every picture is a photo of the game's own bricks (tools/site). No scripts, and nothing from another server.
+ * The look of the game for the pages around it: the pond, a board to write on, and words with eyes.
+ * Every picture is a photo of the game's own bricks (tools/site). Nothing comes from another server.
  */
 @font-face {
   font-family: Karantina;
@@ -244,6 +244,14 @@ summary::after {
 }
 details[open] > summary::after { background-size: 100% 0.25rem, 0 100%; }
 details > :last-child { margin-bottom: 1.25rem; }
+/* Things and what they do, inside of an answer. */
+.things dt { font-weight: 650; }
+.things dd { margin: 0 0 0.875rem; }
+.things dd:last-child { margin: 0; }
+@media (min-width: 44rem) {
+  .things { display: grid; grid-template-columns: 12.5rem 1fr; gap: 0.75rem 1.5rem; }
+  .things dd { margin: 0; }
+}
 
 /* ---------------- a key to press, as in the game ---------------- */
 .key {
@@ -264,12 +272,98 @@ details > :last-child { margin-bottom: 1.25rem; }
   border-image: url('key-red-up.webp') 43 65 61 49 fill / 16px 28px 24px 20px / 0 stretch;
   background: linear-gradient(#dd2617 0 0) 10px 6px / calc(100% - 28px) calc(100% - 24px) no-repeat;
 }
-.key:hover { text-decoration: underline; text-decoration-thickness: 0.07em; }
+/* A phone keeps `hover` on what was touched last. */
+@media (hover: hover) { .key:hover { text-decoration: underline; text-decoration-thickness: 0.07em; } }
 .key:active::before { inset: 0 -7px -1px -1px; border-image-source: url('key-red-down.webp'); border-image-slice: 41 60 61 49 fill; }
 .key:active span { position: relative; top: 4px; }
 .key:focus-visible { border-radius: 1rem; }
 .contact { margin-bottom: 1rem; }
 .address { font-size: 1.1875rem; font-weight: 650; overflow-wrap: anywhere; }
+
+/* ---------------- behind an invitation: the picture from the chat, and under it one thing to do ---------------- */
+/* It fills the window above the board. A second picture lies on top, in which they all have their eyes shut: one window for
+   each pair of eyes, as in the words with eyes. */
+.crowd { --high: min(60vw, 54vh); position: relative; height: var(--high); overflow: hidden; }
+/* A little above the middle, because the board covers its lower edge. */
+.crowd div { position: absolute; top: 50%; left: 50%; width: max(100vw, var(--high) * 40 / 21); translate: -50% -53%; }
+.crowd img { width: 100%; }
+.crowd i {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  width: 10%;
+  height: 10%;
+  background: url('crowd-shut.webp') calc(var(--x) * 1% / 0.9) calc(var(--y) * 1% / 0.9) / 1000% 1000%;
+  opacity: 0;
+}
+.crowd i:nth-of-type(1) { --x: 35; --y: 23.8; --t: 1.1s; }
+.crowd i:nth-of-type(2) { --x: 23.9; --y: 54.5; --t: 1.5s; }
+.crowd i:nth-of-type(3) { --x: 64.3; --y: 9.4; --t: 1.7s; }
+.crowd i:nth-of-type(4) { --x: 64.8; --y: 23.8; --t: 2s; }
+.crowd i:nth-of-type(5) { --x: 25.1; --y: 23.6; --t: 2.3s; }
+.crowd i:nth-of-type(6) { --x: 65.4; --y: 38.7; --t: 2.45s; }
+.crowd i:nth-of-type(7) { --x: 44.9; --y: 9.5; --t: 2.8s; }
+.crowd i:nth-of-type(8) { --x: 34.1; --y: 71.1; --t: 3s; }
+.crowd i:nth-of-type(9) { --x: 54.9; --y: 23.7; --t: 3.3s; }
+.crowd i:nth-of-type(10) { --x: 14.3; --y: 38.7; --t: 3.5s; }
+.crowd i:nth-of-type(11) { --x: 54.6; --y: 9.5; --t: 3.8s; }
+.crowd i:nth-of-type(12) { --x: 66.8; --y: 71.3; --t: 4.1s; }
+/* They stare for a moment, then blink one after the other, and go on staring. The purple one never blinks. */
+@media (prefers-reduced-motion: no-preference) { .crowd i { animation: blink 0.17s step-end var(--t); } }
+@media (hover: hover) { .crowd i:hover { opacity: 1; } }
+.friend .board { max-width: 40rem; margin-top: -1.75rem; padding: 4.25rem 1.375rem 3rem; text-align: center; }
+.friend h1 {
+  margin: 0 0 0.5rem;
+  font: 700 clamp(2.5rem, 1.6rem + 4.4vw, 3.25rem)/0.98 var(--voice);
+  text-wrap: balance;
+}
+.friend .board p { text-wrap: balance; }
+.friend .key { padding-inline: 3rem; }
+.friend .foot { text-align: center; }
+.friend .foot nav { justify-content: center; }
+.friend .foot p { margin-inline: auto; }
+@media (min-width: 43rem) { .friend .board { overflow-x: visible; padding-inline: 3.5rem; } }
+
+/* The friend's code as the game shows it: a dark sign with letters of bricks. */
+.sign {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  justify-content: center;
+  gap: 0.07em;
+  max-width: 30rem;
+  margin: 1.5rem auto 0.625rem;
+  padding: 1.125rem 1.25rem 1.5rem;
+  container-type: inline-size;
+}
+.sign[hidden] { display: none; }
+.sign::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -2px -5px -1px -1px;
+  border: 1px solid rgb(0 0 0 / 0.01);
+  border-image: url('sign.webp') 58 73 66 62 fill / 19px 24px 21px 20px / 0 stretch;
+}
+/* Everything in pixels of the picture: a letter is 136 high and one to five studs of 28 wide. Around it is room for its shadow. */
+.sign i {
+  --px: calc(1em / 136);
+  --w: calc((var(--line) + 1) * 28 + 20);
+  /* As many as there are, next to each other, as wide as the sign. */
+  font-size: min(3.25rem, 100cqw / (var(--wide) * 28 / 136 + var(--count) * 0.07));
+  flex: none;
+  width: calc(var(--w) * var(--px));
+  height: calc(147 * var(--px));
+  margin: calc(-9 * var(--px)) calc(-18 * var(--px)) calc(-2 * var(--px)) calc(-2 * var(--px));
+  background: url('code.webp') calc(var(--at) * var(--w) * -1 * var(--px)) calc(var(--line) * -147 * var(--px)) / calc(1584 * var(--px)) auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sign i { animation: drop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) calc(0.35s + var(--n) * 38ms) backwards; }
+}
+@keyframes drop {
+  from { transform: translateY(-140%) scale(1.25); opacity: 0; }
+  40% { opacity: 1; }
+}
 
 /* ---------------- below the board: the studs of the pond fade out, because nobody can read on them ---------------- */
 .foot {
