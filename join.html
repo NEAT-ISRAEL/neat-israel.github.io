@@ -58,10 +58,10 @@
 
 <div class="card">
   <p>עוד אין לכם את האפליקציה? מתקינים, וחוזרים ללחוץ על הקישור.<br><span class="muted" lang="en">No app yet? Install it, then tap the link again.</span></p>
-  <p><a href="app">להורדת <bdi>פיצוחים X</bdi> · <bdi>Get the app</bdi></a></p>
+  <p><a id="get" href="https://neat-israel.github.io/app">להורדת <bdi>פיצוחים X</bdi> · <bdi>Get the app</bdi></a></p>
 </div>
 
-<p class="muted" style="margin-top:32px"><a href="support.html">תמיכה · Support</a> · <a href="privacy.html">פרטיות · Privacy</a><br>NEAT Israel</p>
+<p class="muted" style="margin-top:32px"><a href="support.html">תמיכה · Support</a> · <a href="privacy.html">פרטיות · Privacy</a> · <a href="accessibility.html">נגישות · Accessibility</a><br>NEAT Israel</p>
 </main>
 <script>
   var query = new URLSearchParams(location.search);
@@ -72,13 +72,18 @@
   var group = read('join', /^[0-9a-f]{6,20}$/);
   var puzzle = read('c', /^[0-9a-f]{10}$/);
   var challenge = read('x', /^[0-9a-f]{10}$/);
+  // The sender's invite code: handed on to the app, the browser game and (on Android) the store.
+  var ref = read('ref', /^[0-9a-f]{6}$/).toUpperCase();
+  if (ref && /Android/i.test(navigator.userAgent)) {
+    document.getElementById('get').href = 'https://play.google.com/store/apps/details?id=com.neatisrael.puzzles&referrer=' + encodeURIComponent('ref=' + ref);
+  }
   if (group || puzzle || challenge) {
     // The app's own address (config.nativeScheme in src/platform/config.ts).
-    document.getElementById('open').href = 'com.neatisrael.puzzles://' + (group ? 'join/' + group : challenge ? 'x/' + challenge : 'c/' + puzzle);
+    document.getElementById('open').href = 'com.neatisrael.puzzles://' + (group ? 'join/' + group : challenge ? 'x/' + challenge : 'c/' + puzzle) + (ref ? '?ref=' + ref : '');
     document.getElementById('title').textContent = group ? 'הזמנה לקבוצה · Group invite' : challenge ? 'אתגר בשבילכם · A challenge for you' : 'חידה בשבילכם · A puzzle for you';
     document.getElementById('invite').hidden = false;
     if (challenge || puzzle) {
-      document.getElementById('web').href = 'play/?' + (challenge ? 'x=' + challenge : 'c=' + puzzle);
+      document.getElementById('web').href = 'https://pitzuchimx.com/?' + (challenge ? 'x=' + challenge : 'c=' + puzzle) + (ref ? '&ref=' + ref : '');
       document.getElementById('webbox').hidden = false;
     }
     if (group) {

@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{H as t}from"./vendor-B4_HcgVX.js";var n=e(t(),1),r=[`he`],i=e=>e===`en`||e===`fr`?e:`he`,a=e=>e===1||e===2||e===3;function o(e){return(0,n.lazy)(async()=>({default:await e()}))}function s(e){return e}export{o as a,a as i,i as n,s as r,r as t};
