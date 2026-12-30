@@ -8,6 +8,11 @@
 <meta property="og:title" content="הזמנה לפיצוחים X">
 <meta property="og:description" content="לוחצים ופותחים באפליקציה">
 <meta property="og:image" content="https://neat-israel.github.io/icon-192.png">
+<script>
+  // Old invite links (join.html?join= / ?c= / ?x=) go on to the smart link, which picks the store,
+  // the app or the site for this device. The rest of this page is the fallback.
+  location.replace('https://pitzuchimx.com/app' + location.search);
+</script>
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <!-- The link in a group invite (join.html?join=<code>), a shared puzzle (join.html?c=<code>) and a

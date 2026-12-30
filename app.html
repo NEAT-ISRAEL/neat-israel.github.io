@@ -3,11 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>פיצוחים · חידות יומיות, מצוירות בעיפרון</title>
-<meta name="description" content="פיצוחים: חידות יומיות, מצוירות בעיפרון. Pitzuchim: daily puzzles, drawn in pencil.">
-<!-- share.jpg (1200x630) lives only in the site's own repo; publish-pages.mjs leaves it there. -->
+<title>פיצוחים X · חידות קטנות לכל יום</title>
+<meta name="robots" content="noindex">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://neat-israel.github.io/app">
+<meta property="og:url" content="https://pitzuchimx.com/app">
 <meta property="og:site_name" content="פיצוחים X">
 <meta property="og:title" content="פיצוחים X · חידות קטנות לכל יום">
 <meta property="og:description" content="מילה ביום, ארבע־ארבע, תשבצון, סודוקו ועוד. כמה דקות ביום, עם המשפחה והחברים. חינם לאנדרואיד ולאייפון.">
@@ -17,74 +16,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="פיצוחים X: חידות קטנות לכל יום, בעברית">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script>
-  // The link on every share postcard (VITE_STORE_URL) points here, so it never has to change.
-  // Once the app is in a store, put its address below: phones then go straight to their store.
-  var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.neatisrael.puzzles';
-  var APP_STORE_URL = 'https://apps.apple.com/app/id6840945222';
-  var ua = navigator.userAgent;
-  var target = /Android/i.test(ua) ? PLAY_URL
-    : (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) ? APP_STORE_URL : '';
-  if (target) location.replace(target);
-</script>
-<style>
-  :root { --paper: #F1E7D4; --card: #f8f1e4; --ink: #2f2a24; --muted: #6b6257; --accent: #9a4a3c; --line: #d9cbb2; }
-  @media (prefers-color-scheme: dark) {
-    :root { --paper: #1f1c18; --card: #29251f; --ink: #ece3d3; --muted: #b3a894; --accent: #e09a86; --line: #4a4237; }
-  }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.65 system-ui, "Segoe UI", Arial, sans-serif; }
-  main { max-width: 560px; margin: 0 auto; padding: 32px 16px 64px; }
-  header { text-align: center; margin-bottom: 28px; }
-  header img { width: 96px; height: 96px; border-radius: 22px; }
-  h1 { font-size: 2rem; margin: 8px 0 0; }
-  h2 { font-size: 1.15rem; margin: 0 0 4px; }
-  .tagline { color: var(--muted); margin: 0; }
-  .card { background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 14px 0; }
-  .card p { margin: 0 0 12px; }
-  .button { display: inline-block; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 600; padding: 9px 18px; border-radius: 10px; }
-  .muted { color: var(--muted); font-size: .92rem; }
-  a { color: var(--accent); }
-  [lang=en] { direction: ltr; text-align: left; margin-top: 44px; }
-</style>
+<link rel="canonical" href="https://pitzuchimx.com/app">
+<!-- The old address of the app page, still shared by older app versions. It goes on to the smart
+     link, which picks the app, the store or the site for this device (six-letters-puzzle public/app.html). -->
+<script>location.replace('https://pitzuchimx.com/app' + location.search);</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://pitzuchimx.com/app"></noscript>
 </head>
-<body>
-<main>
-<header>
-  <img src="icon-192.png" alt="">
-  <h1>פיצוחים</h1>
-  <p class="tagline">חידות יומיות, מצוירות בעיפרון</p>
-</header>
-
-<div class="card">
-  <h2>לאייפון ולאייפד: ב־App Store</h2>
-  <p>חידה חדשה בכל יום: מילים, ערים, מספרים ועוד. פיצוחים זמינה עכשיו ב־App Store.</p>
-  <a class="button" href="https://apps.apple.com/app/id6840945222">להורדה מ־App Store</a>
-</div>
-
-<div class="card">
-  <h2>לאנדרואיד: ב־Google Play</h2>
-  <p>פיצוחים זמינה עכשיו ב־Google Play. מי שהתקין את גרסת הניסיון: יש להסיר אותה ולהתקין מהחנות.</p>
-  <a class="button" href="https://play.google.com/store/apps/details?id=com.neatisrael.puzzles">להורדה מ־Google Play</a>
-</div>
-
-<section lang="en">
-  <h1>Pitzuchim</h1>
-  <p class="tagline">Daily puzzles, drawn in pencil</p>
-  <div class="card">
-    <h2>iPhone and iPad: on the App Store</h2>
-    <p>A new puzzle every day: words, cities, numbers and more. Pitzuchim is out now on the App Store.</p>
-    <a class="button" href="https://apps.apple.com/app/id6840945222">Download on the App Store</a>
-  </div>
-  <div class="card">
-    <h2>Android: on Google Play</h2>
-    <p>Pitzuchim is out now on Google Play. If you installed the test version, remove it and install from the store.</p>
-    <a class="button" href="https://play.google.com/store/apps/details?id=com.neatisrael.puzzles">Get it on Google Play</a>
-  </div>
-</section>
-
-<p class="muted" style="text-align:center;margin-top:40px"><a href="support.html">תמיכה · Support</a> · <a href="privacy.html">פרטיות · Privacy</a> · <a href="accessibility.html">נגישות · Accessibility</a><br>NEAT Israel</p>
-</main>
+<body style="font:17px/1.6 system-ui,Arial,sans-serif;text-align:center;padding:40px 16px">
+<p><a href="https://pitzuchimx.com/app">פיצוחים X · Pitzuchim X</a></p>
 </body>
 </html>
